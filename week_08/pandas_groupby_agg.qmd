@@ -1,0 +1,228 @@
+## Imports 
+
+
+```{python}
+import pandas as pd
+import numpy as np
+```
+
+## Data 
+```{python}
+yao = pd.read_csv("data/yaounde_mini.csv")
+
+yao
+```
+
+```{python}
+#Classical 
+yao["age"].mean()
+```
+
+## Introduce agg
+
+
+```{python}
+yao.agg(mean_age=("age", "mean")) #tuple
+```
+
+Syntax:
+
+df.agg(summary_name=("column to summarize", "Summary function"))
+
+
+```{python}
+yao_summary  = yao.agg(mean_age=("age", "mean"), median_age=("age", "median"))
+yao_summary
+```
+
+## Practice Q: Mean and median weight 
+
+Use `agg()` and the relevant summary functions to obtain the mean and median of repondent weights from the `weight_kg` variable of the `yao` data frame.
+
+
+
+```{python}
+weight_summary  = yao.agg(mean_weight=("weight_kg", "mean"), median_weight=("weight_kg", "median"))
+weight_summary
+```
+
+## Introduce groupby
+
+
+```{python}
+yao.groupby("sex")
+```
+
+
+```{python}
+yao.groupby("sex").agg(mean_age=("age", "mean"), median_age=("age", "median"))
+```
+
+
+```{python}
+yao.groupby("sex").agg(mean_age=("age", "mean"), median_age=("age", "median")).reset_index()
+```
+
+
+```{python}
+(yao
+.groupby("sex")
+.agg(mean_age=("age", "mean"), median_age=("age", "median"))
+.reset_index()
+)
+```
+
+Max and min weights + num of inds per neighborhood
+
+
+```{python}
+(
+yao.groupby("neighborhood")
+.agg(max_weight=("weight_kg", "max"),
+ min_weight=("weight_kg", "min"), 
+ num_inds=("weight_kg", "size"))
+.reset_index()
+)
+```
+
+## Practice Q: Min and max height per sex
+
+Use `groupby()` and `agg()` and the relevant summary functions to obtain the minimum and maximum heights for each sex in the  `yao` data frame, as well as the number of individuals in each sex group.
+
+Your output should be a DataFrame that looks like this:
+
+
+```{python}
+(
+yao.groupby("sex")
+.agg(min_height_cm=("height_cm", "min"), max_height_cm=("height_cm", "max"), count=("height_cm", "size"))
+.reset_index()
+
+)
+```
+
+## Nested grouping
+
+```{python}
+(
+yao.groupby(["sex","neighborhood"])
+.agg(
+    max_weight=("weight_kg", "max"),
+    min_weight=("weight_kg", "min"), 
+    num_inds=("weight_kg", "size")
+    )
+.reset_index()
+)
+```
+
+## Practice Q: Min and max height per age  sex group
+
+Use `groupby()`, `agg()` and `min`and `max` to get the minimum and maximum heights for each age-sex group innthe `yao` dat frame. The variables neededare `age_category_3` and `sex`. Your output shoul be a DataFrame that looks like this: 
+
+
+
+```{python}
+(
+    yao.groupby(["age_category_3", "sex"])
+    .agg(
+        min_height_cm=("height_cm", "min"), 
+        max_height_cm=("height_cm", "max"), 
+        
+    )
+    .reset_index()
+)
+```
+
+## NaN values in agg 
+
+
+```{python}
+(
+    yao.groupby("is_smoker")
+    .agg(weight_mean=("weight_kg","mean"))
+)
+```
+
+
+```{python}
+(
+    yao.groupby("is_smoker", dropna=False)
+    .agg(
+        weight_mean=("weight_kg","mean"),
+        count=("weight_kg","size")
+    
+    )
+)
+```
+
+## Practise Q: Mean weight by pregnancy status
+
+Use `groupby()`, `agg()`, and the `mean()` function to obtain the mean weight (kg) by pregency status in the `yao` dataframe . Include individuals with NaN pregrancy statsus in the summary table. 
+
+
+```{python}
+
+(
+    yao.groupby("is_pregnant", dropna=False)
+    .agg(
+        weight_mean=("weight_kg","mean"),
+        count=("weight_kg","size")
+    
+    )
+)
+```
+
+## Custom stats with lamda functions
+
+
+```{python}
+def range_func(x):
+    return max(x) - min(x)
+range_func([1,5,6])
+```
+
+Using lambda 
+
+
+```{python}
+range_func = lambda x: max(x) - min(x)
+range_func([1,5,6])
+```
+Range of weights per neighborhood
+
+```{python}
+(
+    yao.groupby("neighborhood")
+    .agg(
+        weight_range=("weight_kg", lambda x: max(x) - min(x))
+    )
+    .reset_index()
+
+)
+```
+
+Coefficient of variation of weights per neighborhood
+
+```{python}
+(
+    yao.groupby("neighborhood")
+    .agg(
+        weight_cv=("weight_kg", lambda x: (np.std(x)/np.mean(x))*100)
+    )
+    .reset_index()
+)
+```
+
+## Practice Q: IQR of age by neighborhood
+
+Find the interqunatile range (IQR) of ages variable for each  neighborhood. The IQR iss the difference between the 75th and 25th percentiles,. Your lambda will look like this :`lambda x:x.quantile(0.75) - x.quantile(0.25)`
+
+
+```{python}
+(
+yao.groupby("neighborhood")
+.agg(
+    age_iqr=("age", lambda x:x.quantile(0.75) - x.quantile(0.25)))
+
+)
+```

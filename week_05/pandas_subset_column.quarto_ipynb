@@ -1,0 +1,54 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Subsetting Columns \n",
+        "\n",
+        "\n",
+        "# Imports "
+      ],
+      "id": "be15330e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd"
+      ],
+      "id": "8633e1ed",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Dataset"
+      ],
+      "id": "92d124cf"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao = pd.read_csv(\"data/yaounde_data.csv\")\n",
+        "yao"
+      ],
+      "id": "3df0465a",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

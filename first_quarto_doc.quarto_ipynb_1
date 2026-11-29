@@ -1,0 +1,69 @@
+{
+  "cells": [
+    {
+      "cell_type": "raw",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"My First Quarto Doc\"\n",
+        "author: \"Allan Chilongo\"\n",
+        "format: html\n",
+        "---"
+      ],
+      "id": "af234c57"
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Level 1 Header\n",
+        "\n",
+        "## Level 2 Header\n",
+        "\n",
+        "### Level 3 Header \n",
+        "\n",
+        "# Section 1\n",
+        "\n",
+        "Hello\n",
+        "\n",
+        "# Section 3\n",
+        "\n",
+        "World \n"
+      ],
+      "id": "dc4a8f1f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "2+2"
+      ],
+      "id": "06fc402d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "3*4\n",
+        "for num in [1,2,3]:\n",
+        "    print(num)\n",
+        "4*4"
+      ],
+      "id": "d694f190",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

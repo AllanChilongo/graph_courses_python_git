@@ -1,0 +1,453 @@
+{
+  "cells": [
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "import vega_datasets as vd"
+      ],
+      "id": "826d8749",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Basics of a function\n"
+      ],
+      "id": "f36a3e68"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def pds_to_kg(pounds):\n",
+        "  kg = pounds * 0.4536\n",
+        "  return kg"
+      ],
+      "id": "e6775b34",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "print(pds_to_kg(150))\n",
+        "print(pds_to_kg(pounds=150))"
+      ],
+      "id": "58840a4a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pounds_df = pd.DataFrame({\"pounds\":[150,200,250]})\n",
+        "pounds_df"
+      ],
+      "id": "1fbaf6d1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pounds_df[\"kg\"]=pds_to_kg(pounds_df[\"pounds\"])\n",
+        "pounds_df"
+      ],
+      "id": "3130ed44",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Age in months \n",
+        "\n",
+        "Create a function called `years_to_months` that transforms age in years to age in months.\n",
+        "\n",
+        "Use it on the `riots_df` DataFrame imported below to create a new column called `age_months`:"
+      ],
+      "id": "4c435970"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def years_to_months(yrs):\n",
+        " months  = yrs * 12\n",
+        " return months"
+      ],
+      "id": "0fff5f17",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "riots_df = vd.data.la_riots()\n",
+        "riots_df"
+      ],
+      "id": "a14d9418",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "riots_df[\"age_months\"] = years_to_months(riots_df[\"age\"])\n",
+        "riots_df"
+      ],
+      "id": "e023173a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Functions with Multiple Arguments"
+      ],
+      "id": "d1947731"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def cal_calories(carb_grams, protein_grams, fat_grams):\n",
+        "    result =  (carb_grams*4) + (protein_grams*4) + (fat_grams*9)\n",
+        "    return result"
+      ],
+      "id": "624987c9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "cal_calories(carb_grams=50,protein_grams=25, fat_grams=15)"
+      ],
+      "id": "a77efced",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Does not work due to missing argument  \n",
+        "# cal_calories(carb_grams=50,protein_grams=25)"
+      ],
+      "id": "efb51815",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# default arguments\n",
+        "def cal_calories2(carb_grams=0, protein_grams=0, fat_grams=0):\n",
+        "    result =  (carb_grams*4) + (protein_grams*4) + (fat_grams*9)\n",
+        "    return result"
+      ],
+      "id": "14de5d3a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "cal_calories2(carb_grams=50)"
+      ],
+      "id": "c51b0b52",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "food_df = pd.DataFrame({\"food\":[\"Apple\",\"Avocado\"],\n",
+        "\"carb\":[25,10],\n",
+        "\"protein\":[0,1],\n",
+        "\"fat\":[0,14]})\n",
+        "food_df"
+      ],
+      "id": "a2cb0104",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "food_df[\"calories\"] = cal_calories2(food_df[\"carb\"],food_df[\"protein\"],food_df[\"fat\"])\n",
+        "\n",
+        "food_df"
+      ],
+      "id": "bcb54503",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: BMI Function \n",
+        "\n",
+        "Create a function named `calc_bmi` that calculates the Body Mass Index (BMI) for one or more individuals, then apply the function by running the code chunk further below.\n",
+        "\n",
+        "The formula for BMI is weight (kg) divided by height (m) squared. \n"
+      ],
+      "id": "f0b5b9b3"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def calc_bmi(weight,height):\n",
+        "    bmi  = weight/(height*height)\n",
+        "    return bmi"
+      ],
+      "id": "4fa8ee1b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "bmi_df = pd.DataFrame({\n",
+        "\"Weight\":[70,80,100] # in kg\n",
+        "\"Height\":[1.7,1.8,1.2]  #in meters\n",
+        "\n",
+        "\n",
+        "})\n",
+        "\n",
+        "bmi_df[\"BMI\"] = calc_bmi(bmi_df[\"Weight\"],bmi_df[\"Height\"])\n",
+        "bmi_df"
+      ],
+      "id": "b24f4daf",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Intro to conditionals: if, elif, else\n"
+      ],
+      "id": "dca0907e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def class_num():\n",
+        "  if num > 0:\n",
+        "    return \"Positive\"\n",
+        "  elif num < 0:\n",
+        "     return \"Negative\"\n",
+        "  elif num == 0:\n",
+        "    return \"Zero\"\n",
+        "  else:\n",
+        "    return \"Invalid\"\n",
+        "\n",
+        "print(class_num(5))\n",
+        "print(class_num(0))\n",
+        "print(class_num(-5))\n",
+        "print(class_num(np.nan))"
+      ],
+      "id": "2a6c870b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Using on a dataframe \n"
+      ],
+      "id": "dd54db12"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "num_df = pd.DataFrame({\"num\": [10,-5,0]})\n",
+        "num_df"
+      ],
+      "id": "bdae1a76",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# this does not work\n",
+        "# class_num(num_df[\"num\"])"
+      ],
+      "id": "3abfb9ee",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "class_num_vec = np.vectorize(class_num)"
+      ],
+      "id": "d83f076c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "num_df[\"category\"] = class_num_vec(num_df[\"num\"])\n",
+        "num_df"
+      ],
+      "id": "dc0ce9d0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Grading example \n",
+        "\n",
+        "-If the grade is 85 or above, the category is \"Excellent\".\n",
+        "-If the grade is between 60 and 84.9, the category is \"Pass\".\n",
+        "-If the grade is below 60, the category is \"Fail\".\n",
+        "-If the grade is negative or invalid,  return \"Invalid grade\"."
+      ],
+      "id": "f3d141df"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def categorize_grade(grade):\n",
+        "  if grade >= 85:\n",
+        "    rerturn \"Excellent\"\n",
+        "    elif grade >= 60 and grade <= 84.9:\n",
+        "      return \"Pass\"\n",
+        "    elif  grade .=0 and grade < 60:\n",
+        "      return \"Fail\"\n",
+        "    else:\n",
+        "      return \"Invlaid grade\"\n",
+        "Categorize_grade(-5)"
+      ],
+      "id": "084315a6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "categorize_grade_vec = np.vectorize(categorize_grade)"
+      ],
+      "id": "14f30634",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "categorize_grade_vec([70,80,100])"
+      ],
+      "id": "efb0a69b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Age Categorization \n",
+        "\n",
+        "Now, try writing a function that categorizes age into different life stages as described earlier. You should use the following criteria:\n",
+        "-If the age is under 18, the category is \"Minor\".\n",
+        "-If the age is greater than or equal to 18 and less than 65, the category is \"adult\". \n",
+        "-If the age is greater than or equal to 65, the category is \"Senior\".\n",
+        "-If the age is negative or invalid, return \"Invalid age\".\n",
+        "\n",
+        "Use it on the `riots_df` DataFrame printed below to create a new column called Age_Category.\n"
+      ],
+      "id": "bc1f6b25"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def categorize_age (age):\n",
+        "  if age >= 0 and < 18:\n",
+        "    return \"Minor\" \n",
+        "  elif age >= 18 and age <= 65: \n",
+        "    return \"Adult\"\n",
+        "  elif age >= 65:\n",
+        "    return \"Senior\"\n",
+        "  else: \n",
+        "    return \"Invalid age\""
+      ],
+      "id": "db618bc1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "riots_df = vd.data.la_riots()\n",
+        "riots_df\n",
+        "\n",
+        "age_category = np.vectorize(categorize_age)\n",
+        "categorize_age_vec = age_category(riots_df[\"age\"])\n",
+        "categorize_age_vec"
+      ],
+      "id": "b45c0c2f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Other ways to apply a similar recording on a dataframe \n",
+        "\n",
+        "-apply()\n",
+        "-np.select()\n",
+        "-np.where()\n",
+        "-pd.cut()"
+      ],
+      "id": "fd7e3ebf"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

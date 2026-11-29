@@ -1,0 +1,58 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"My First Quarto Doc\"\n",
+        "author: \"Allan Chilongo\"\n",
+        "format: html\n",
+        "---\n",
+        "\n",
+        "\n",
+        "# Section 1\n",
+        "\n",
+        "Hello\n",
+        "\n",
+        "# Section 3\n",
+        "\n",
+        "World \n"
+      ],
+      "id": "1bc6511b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "2+2"
+      ],
+      "id": "556482e7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "3*4\n",
+        "for num in [1,2,3]:\n",
+        "    print(num)\n",
+        "4*4"
+      ],
+      "id": "d6f98d2a",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

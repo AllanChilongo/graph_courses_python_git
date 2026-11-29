@@ -1,0 +1,291 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Imports"
+      ],
+      "id": "6f889788"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "import vega_datasets as vd\n",
+        "import plotly.express as px\n"
+      ],
+      "id": "fca39284",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Intro to replace()\n"
+      ],
+      "id": "2cad338f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "tips = px.data.tips()\n",
+        "tips[\"day\"].value_counts()"
+      ],
+      "id": "f8dd050a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "day_mapping = {\"Sun\":\"Sunday\",\"Sat\":\"Saturday\",\"Thur\":\"Thursday\",\"Fri\":\"Friday\"}\n",
+        "tips[\"day_full\"] = tips[\"day\"].replace(day_mapping)\n",
+        "tips"
+      ],
+      "id": "86a9e80d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "tips[\"day\"].replace({\"Sun\":\"Sunday\",\n",
+        "\"Sat\":\"Saturday\",\n",
+        "\"Thur\":\"Thursday\",\n",
+        "\"Fri\":\"Friday\"})\n",
+        "tips"
+      ],
+      "id": "19ab22c7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Practice Q: Abbreviate Sex\n",
+        "\n",
+        "Using the `tips` dataset, replace the values in the `sex` column to abbreviate gender:\n",
+        "-Replace `\"Female\"` with `\"F\"`.\n",
+        "-Replace `\"Male\"` with `\"M\"`.\n",
+        "\n",
+        "Assign the result to a new column called `sex_abbrev` and display the first few rows.\n"
+      ],
+      "id": "42c54192"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "sex_mapping = {\"Female\": \"F\", \"Male\": \"M\"}\n",
+        "tips[\"sex_abbrev\"] = tips[\"sex\"].replace(sex_mapping)\n",
+        "tips.head()"
+      ],
+      "id": "79e0f3c1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Handling Missing Values with replace()\n"
+      ],
+      "id": "68e92e7e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "movies = vd.data.movies()\n",
+        "movies[\"Creative_Type\"].value_counts(dropna=False)"
+      ],
+      "id": "05ac2ff6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Replacing None values with a string \n",
+        "movies[\"Creative_Type\"] = movies[\"Creative_Type\"].replace({None : \"Unknown/Unclear\"})\n",
+        "movies[\"Creative_Type\"].value_counts(dropna=False)"
+      ],
+      "id": "f4595207",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Replacing NaN values with a number \n",
+        "movies[\"US_DVD_Sales\"].tail(10)\n",
+        "movies[\"US_DVD_Sales\"] = movies[\"US_DVD_Sales\"].replace({np.nan:0})"
+      ],
+      "id": "eb8f0048",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Practice Q: Standardize MPAA Ratings \n",
+        "\n",
+        "In the `movies` dataset, the `MPAA_Rating` column contains movie ratings. Some entries are `None` or `\"Not Rated\"`. Replace both `None` and `\"Not Rated\"` with `\"Unrated\"`. \n",
+        " Then, use `value_counts()` to see how many movies are unrated. Ther should be 699 movies in this category.\n"
+      ],
+      "id": "79dd29ca"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {
+        "md-indent": " "
+      },
+      "source": [
+        "movies[\"MPAA_Rating\"] = movies[\"MPAA_Rating\"].replace({None : \"Unrated\", \"Not Rated\" : \"Unrated\"})\n",
+        "movies[\"MPAA_Rating\"].value_counts(dropna=False)"
+      ],
+      "id": "4659a478",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        " ## Categorizing Numeric Data with Custom Functions\n",
+        "\n",
+        " -If the value is less than 10 mil, Low\n",
+        " -If the value is between 10 mil and 50 mil, Medium \n",
+        " -If greater than 50 mil, High "
+      ],
+      "id": "7843b35b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {
+        "md-indent": " "
+      },
+      "source": [
+        "def categ_gross(gross):\n",
+        "   if gross < 10000000:\n",
+        "       return \"Low\"\n",
+        "   elif gross >= 10000000 and gross <= 50000000:\n",
+        "       return \"Medium\"\n",
+        "   elif gross > 50000000:\n",
+        "       return \"High\"\n",
+        "\n",
+        "   else:\n",
+        "       return None\n",
+        "\n",
+        "categ_gross_vec= np.vectorize(categ_gross)\n",
+        "categ_gross_vec([500,700])"
+      ],
+      "id": "0bdf7ec1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {
+        "md-indent": " "
+      },
+      "source": [
+        "movies[\"gross_category\"]=categ_gross_vec (movies[\"US_Gross\"])\n",
+        "\n",
+        "movies[\"gross_category\"]"
+      ],
+      "id": "27496ac2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Complex Transformations with Custom Fucntions \n",
+        "\n",
+        "- For Super Heor movies, if the US gross and worldwide gross are the same  (indicating sales were only in the US), the movie is flagged as a **US action movie**. \n",
+        "-For Super Heor movies, if the worldwide gross is greater than the US gross, the movie is flagged as a **global action movie**.\n",
+        "-For all other movies, we leave the flag blank\n"
+      ],
+      "id": "b89c8f7a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def flag_movie():\n",
+        "    if movie_type == \"Super Hero\" and us == worldwide:\n",
+        "        return \"US action movie\"\n",
+        "    elif movie_type == \"Super Hero\" and worldwide > us:\n",
+        "        return \"Global action movie\"\n",
+        "    else:\n",
+        "        return None"
+      ],
+      "id": "b0879625",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "flag_movie(movie_type=\"Super Hero\", us=100, worldwide=100)\n",
+        "flag_movie(movie_type=\"Super Hero\", us=100, worldwide=200)\n",
+        "flag_movie(movie_type=\"Comedy\", us=100, worldwide=200)"
+      ],
+      "id": "bc9b48b7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "movies[\"Action_Flag\"] = flag_movie_vec(movie_type=mvies[\"Creative_Type\"], us=movies[\"US_Gross\"],worldwide=movies[\"Worldwide_Gross\"])\n",
+        "movies[\"Action_Flag\"].value_counts"
+      ],
+      "id": "564a2163",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Practice: Flag Movies Based on Ratings\n",
+        "\n",
+        "In the `movies` dataset, flag movies as **Critic-friendly** or **Commercial** based on their Rotten Tomatoes and IMBD ratings.\n",
+        "\n",
+        "- If the rottern Tomatoes Rating is above 70%and IMDB\n",
+        "rating is below 5, the movie is flagged as **Critic-friendly**.\n",
+        "\n",
+        "- If the Rottent Tomatoes rating us below 50% and the IMDB rating is below 7, the movie is flagged as **Commercial**.\n",
+        "- Otherwise, the movies is categorized as **Other**.\n",
+        "- Count how many movies are **Critic-friendly** and **Commercial**. Ther should be 13 Critic_friendly movies and 33 Commercial movies. Do you recognize any of them?"
+      ],
+      "id": "1a4b935b"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

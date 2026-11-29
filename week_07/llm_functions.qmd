@@ -1,0 +1,191 @@
+# Imports 
+
+```{python}
+from openai import OpenAI
+import pandas as pd
+import numpy as np
+from local_settings import OPENAI_KEY
+
+```
+
+# Setting up the OpenAI
+
+
+```{python}
+print(OPENAI_KEY)
+
+client = OpenAI(api_key=OPENAI_KEY)
+```
+
+# Making  our first 
+
+```{python}
+response = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{ "role":"user",
+            "content":"What is the most tourist-friendly city in France"
+    }]
+)
+
+```
+
+```{python}
+response.choices[0].message.content
+```
+
+## Defining a helper funciton 
+
+```{python}
+def llm_chat(message):
+    response = client.chat.completions.create(
+         model="gpt-4o-mini",
+         messages=[{ "role":"user",
+            "content":message}]
+    )
+    return response.choices[0].message.content
+```
+
+```{python}
+llm_chat("Tell me why python is an awesome language")
+```
+
+## Practice Q: Get tourist-friendly city in Brazil
+
+Use the `llm_chat` function to ask the model for the most tourist-friendly city in Brazil. Store the response in a variable called `rec_brazil`. Print the responce.
+
+```{python}
+def llm_chat(message):
+    rec_brazil = client.chat.completions.create(
+         model="gpt-4o-mini",
+         messages=[{ "role":"user",
+            "content":message}]
+    )
+    return rec_brazil.choices[0].message.content
+```
+
+```{python}
+llm_chat("What is the most tourist-friendly city in Brasil")
+```
+
+## Variables as Prompt Inputs
+
+
+```{python}
+def city_rec(country):
+    prompt = f"What is the most tourist-friendly city in {country}?"
+    return llm_chat(prompt)
+
+city_rec_vec = np.vectorize(city_rec)
+```
+
+
+```{python}
+city_rec(["Nigeria","Chile"])
+```
+
+```{python}
+city_rec_vec(["Nigeria","Chile"])
+```
+
+```{python}
+country_df = pd.DataFrame({"country":["Nigeria","Chile","France","Canada"]})
+country_df
+city_rec_vec(country_df)
+```
+
+
+```{python}
+# Using the vectorize function on a dataframe
+
+country_df["city_rec"] = city_rec_vec(country_df["country"])
+country_df.to_csv("data/llm_vectorize.csv")
+```
+
+## Practise Q: Get local dishes 
+
+Create a function called `get_local_dishes` that takes a country name as input and returns some of the most famous local dishes from the country. Then, vectorize this function and apply it to the `country_df` DataFrame to add a column with local dish recommendations for each country. 
+
+
+```{python}
+def get_local_dishes(country):
+    prompt = f"What is the most famous local dishes from {country}?"
+    return llm_chat(prompt)
+
+get_local_dishes_vec = np.vectorize(get_local_dishes)
+```
+
+
+
+
+```{python}
+country_df = pd.DataFrame({"country":["Malawi","England","Botswana","Zambia"]})
+country_df
+get_local_dishes_vec(country_df)
+```
+
+
+```{python}
+country_df["get_local_dishes"] = get_local_dishes_vec(country_df["country"])
+country_df
+```
+
+## Automated Summary: Movies Dataset 
+
+
+```{python}
+import vega_datasets as vd
+movies  = vd.data.movies().head()
+movies
+```
+
+
+```{python}
+movies["full_dict"] = movies.to_dict(orient="records")
+movies
+```
+
+
+```{python}
+def movie_performance(movie_data):
+    prompt = f"Considering the following data on this movie{movie_data}, provide a one paragraph summary of its performance for my report."
+    return llm_chat(prompt)
+movie_performance_vec = np.vectorize(movie_performance)
+```
+
+
+```{python}
+movie_performance("Name: Kene's movie. Sales: 100,000 USD")
+```
+
+
+```{python}
+movies["llm_sumamry"] = movie_performance_vec(movies["full_dict"])
+movies.to_csv("data/llm_summary.csv")
+```
+
+## Practice Q: Weather summary 
+
+Using the first 5 rows of the `seattle_weather` dataset from `vega_datasets`, create a function that takes all weather columns for a particular day and generates a summary of the weather conditions for that day. The function should use the LLM to generate a one-paragraph summary for a report, considering the data provided.
+
+
+```{python}
+weather = vd.data.seattle_weather().head()
+weather
+```
+
+```{python}
+weather["full_dict"] = weather.to_dict(orient="records")
+```
+
+```{python}
+def weather_summary(weather_data):
+    prompt = f"Considering the following data on this weather{weather_data}, provide a one paragraph summary of the weather condition for this day for my report."
+    return llm_chat(prompt)
+weather_summary_vec = np.vectorize(weather_summary)
+```
+
+
+```{python}
+weather["weather_sumamry"] = weather_summary_vec(weather["full_dict"])
+weather.to_csv("data_weather_summary.csv")
+```

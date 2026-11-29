@@ -1,0 +1,45 @@
+---
+title: "India TB Pathways Analysis"
+format:
+     html: 
+        embed-resources: true
+author: "Allan Chilongo"
+execute:
+    echo: false
+---
+
+
+```{python}
+import pandas as pd
+import plotly.express as px
+from itables import show
+
+```
+
+## The India Pathways dataset is based on a study conducted in Vellore district, Tamil Nadu, India. It examines the pre-diagnostic costs and health-seeking behavior of 880 new adult pulmonary tuberculosis patients registered at Primary Health Centres (PHCs).
+
+
+```{python}
+india_tb_pathways = pd.read_csv("india_tb_pathways_and_costs.csv")
+show(india_tb_pathways.head())
+```
+
+![Map of Tamil Nadu. Vellore district is in the north-east](images/tndistrict_1.png)
+
+```{python}
+fig = px.histogram(india_tb_pathways, x="Sex", color="Smoking",  title="Distribution of people who smoke per sex")
+fig.show()
+```
+
+## More than half of males do not smoke.Similarly with females, more than half do not smoke. However, the proportion of males who smoke is higher than that of females.
+
+
+```{python}
+tips  = px.data.tips()
+max_tip = int(tips.tip.max()) # int needed to print cleanly 
+common_day = tips.day.mode()[0]
+```
+
+The max tip amount was `{python} max_tip`
+
+The most common day in the tips dataset was  `{python} common_day`.

@@ -1,0 +1,368 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Workshop: Creating and Transforming Variables\"\n",
+        "author: \"AUTHOR_NAME_HERE\"\n",
+        "---\n",
+        "\n",
+        "## Introduction\n",
+        "\n",
+        "For this workshop, you'll be cleaning and modifying a dataset with functions like `drop()`, `rename()`, `to_numeric()`, and `replace()`. These have been covered in the last few weeks of the prework.\n",
+        "\n",
+        "## Step 1: Load packages and data\n",
+        "\n",
+        "To get started, **load in the needed packages**: `pandas`, `numpy`, and `plotly.express`."
+      ],
+      "id": "46d61f17"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "import plotly.express as px"
+      ],
+      "id": "f6645105",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Now, read in the dataset called `physical_activity.csv` from your data folder and save it as `pa`.\n",
+        "\n",
+        "It should have 142 rows and 9 columns."
+      ],
+      "id": "49a51ae7"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pa = pd.read_csv(\"data/physical_activity.csv\")\n",
+        "pa.head()"
+      ],
+      "id": "ef79bebf",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Step 2: Subset and rename variables\n",
+        "\n",
+        "Next, drop the \"personal_id\" and \"household_id\" variables from the DataFrame."
+      ],
+      "id": "0dc5a9a1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# dropping the personal_id and household_id variables\n",
+        "pa = pa.drop(columns=[\"personal_id\", \"household_id\"])"
+      ],
+      "id": "22161ff9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Now, rename `oms_recommendation` to `who_recommendation`. (OMS is the French name for WHO.)"
+      ],
+      "id": "e9c98bfa"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# renaming the oms_recommendation variable\n",
+        "pa = pa.rename(columns={\"oms_recommendation\": \"who_recommendation\"}) \n",
+        "pa```\n",
+        "\n",
+        "Your data should now have 7 variables: \n",
+        "\n",
+        "- `sex`: male or female \n",
+        "- `status`: adult (Adulte) or child (Enfant) \n",
+        "- `bmi`: body mass index \n",
+        "- `sedentary_ap_s_day`: sedentary behaviour (seconds/day) \n",
+        "- `light_ap_s_day`: light physical activity (seconds/day) \n",
+        "- `mvpa_s_day`: moderate to vigorous physical activity (seconds/day) \n",
+        "- `who_recommendation`: whether or not WHO recommendations for physical activity are met\n",
+        "\n",
+        "## Step 3: Examine and convert data types\n",
+        "\n",
+        "Let's think about the types of variables in our dataset. \n",
+        "\n",
+        "Check the data types that were automatically assigned to each variable with `info()`.\n",
+        "\n",
+        "```{python}\n",
+        "\n",
+        "pa.info()"
+      ],
+      "id": "18fdddea",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Notice that all of your variables are of type **object** (which is a catch-all for strings), but some    should be **numeric** (e.g., `bmi`). \n",
+        "\n",
+        "This is because the numeric variables have the words \"missing\" in them to indicate that the value is missing. Can you spot those words when you view the dataset?\n",
+        "\n",
+        "We'll use the `pd.to_numeric()` function to convert these variables to numeric. \n",
+        "\n",
+        "Here is an example of how to use this."
+      ],
+      "id": "96ea0a55"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "test_df = pd.DataFrame({\"bmi\": [\"32.2\", \"missing\", \"18.8\", \"17.8\", \"21.1\"]})\n",
+        "test_df[\"bmi\"] = pd.to_numeric(test_df[\"bmi\"], errors=\"coerce\")\n",
+        "test_df"
+      ],
+      "id": "a7d1444b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The missing values are represented as `NaN` after the conversion.\n",
+        "\n",
+        "Now, fill in the blanks below to apply this to your `pa` DataFrame."
+      ],
+      "id": "84f3a5d0"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Change variables' type\n",
+        "pa[\"bmi\"] = pd._____________(pa[\"bmi\"], errors=\"coerce\")\n",
+        "pa[\"sedentary_ap_s_day\"] = pd._____________(pa[\"sedentary_ap_s_day\"], errors=\"coerce\")\n",
+        "pa[\"light_ap_s_day\"] = pd._____________(pa[\"light_ap_s_day\"], errors=\"coerce\")\n",
+        "pa[\"mvpa_s_day\"] = pd._____________(pa[\"mvpa_s_day\"], errors=\"coerce\")"
+      ],
+      "id": "73dffce7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Check the data types again with `info()`.\n",
+        "\n",
+        "## Step 4: Recode the `status` variable\n",
+        "\n",
+        "Next, notice that the `status` variable currently uses the French terms \"Adulte\" and \"Enfant\". "
+      ],
+      "id": "2d87054d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Run this code to check the values of status\n",
+        "pa[\"status\"].value_counts()"
+      ],
+      "id": "dc798887",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Use the `.replace()` method to transform the `status` variable by replacing \"Adulte\" with \"Adult\" and \"Enfant\" with \"Child\"."
+      ],
+      "id": "4698ee65"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "71389214",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Step 5: Convert the physical activity variables\n",
+        "\n",
+        "There are 3 physical activity variables: sedentary behavior (`sedentary_ap_s_day`), light physical activity (`light_ap_s_day`), and moderate to vigorous physical activity (`mvpa_s_day`). \n",
+        "\n",
+        "These variables are currently measured in seconds per day.\n",
+        "\n",
+        "However, most [recommendations](https://apps.who.int/iris/bitstream/handle/10665/337001/9789240014886-eng.pdf) for physical activity are in minutes per week, so we want to align with these measures. \n",
+        "\n",
+        "To do this, complete the following manipulations:\n",
+        "\n",
+        "1. Use arithmetic operations to create new variables called `sedentary_ap_m_wk`, `light_ap_m_wk`, and `mvpa_m_wk` that are in minutes per week.\n",
+        "\n",
+        "2. Remove the previous seconds per day variables."
+      ],
+      "id": "2035e066"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "8ada1345",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Step 6: Total physical activity\n",
+        "\n",
+        "Create a new column that adds light physical activity and moderate to vigorous physical activity, and call it `total_pa_m_wk`. \n",
+        "\n",
+        "This should give us the total amount of activity in minutes per week. "
+      ],
+      "id": "5c78752d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "9b4ad6d9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Step 7: Categorical variable for total physical activity\n",
+        "\n",
+        "Write a custom function that bins its input variable into three categories:\n",
+        "\n",
+        "- `low`: less than 500 minutes per week (< 500)\n",
+        "- `medium`: between 500 and 1000 minutes per week (>= 500 and < 1000)\n",
+        "- `high`: greater than 1000 minutes per week (>= 1000)\n",
+        "\n",
+        "Apply this function to the `pa` DataFrame to create a categorical variable called `total_pa_cat`"
+      ],
+      "id": "5ccb3c88"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "6112a07b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Step 8: Visualize data with plotly express\n",
+        "\n",
+        "In this section you will use `pa` to generate some plots!\n",
+        "\n",
+        "### Plot 1: Histogram\n",
+        "\n",
+        "Histograms are best used to visualize the distribution of a single numeric (continuous) variable. Choose a variable from the dataset that you can plot a histogram with.\n",
+        "\n",
+        "Using plotly express, create and print a histogram."
+      ],
+      "id": "6049b15a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "8e4fb2ff",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Plot 2: Boxplot\n",
+        "\n",
+        "Boxplots are best used to visualize the distribution of a numeric variable, split by the values of a discrete/categorical variable.\n",
+        "\n",
+        "Use plotly express to create and print a boxplot.\n",
+        "\n",
+        "Use the same variable used for your histogram on your y-axis, and plot it against a categorical variable on your x-axis.\n",
+        "\n",
+        "Set fill color to match the values of your categorical variable."
+      ],
+      "id": "ed03e83f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# your code here"
+      ],
+      "id": "1d4e1840",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Write a short explanation of what you see in the plot.\n",
+        "\n",
+        "## Optional Challenge Question: Health Risk Classification\n",
+        "\n",
+        "1. Write a function `assess_risk()` that:  \n",
+        "   - Returns `\"High Risk\"` if **BMI ≥ 30** and **total physical activity < 500 min/week**  \n",
+        "   - Otherwise, returns `\"Not High Risk\"`  \n",
+        "\n",
+        "2. Create a new column `risk_category` in your `pa` DataFrame by applying this function.  \n",
+        "\n",
+        "3. Make a percentage stacked bar chart showing the count of `\"High Risk\"` and `\"Not High Risk\"` individuals, grouped by `sex`. \n",
+        "\n",
+        "Comment on the findings. Which gender has a higher proportion of high risk individuals?"
+      ],
+      "id": "155206a4"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

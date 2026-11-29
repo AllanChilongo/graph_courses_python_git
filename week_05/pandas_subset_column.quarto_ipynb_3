@@ -1,0 +1,112 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Subsetting Columns \n",
+        "\n",
+        "\n",
+        "# Imports "
+      ],
+      "id": "3e6fa5db"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd"
+      ],
+      "id": "67cf12d8",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Dataset"
+      ],
+      "id": "efe63454"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao = pd.read_csv(\"data/yaounde_data.csv\")\n",
+        "yao"
+      ],
+      "id": "8d35f517",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Selecting columns with square brackets "
+      ],
+      "id": "cff0a52b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao [[\"age\",\"sex\"]]"
+      ],
+      "id": "5db8dd90",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#this code does not work.\n",
+        "\n",
+        "#yao[\"age\",\"sex\"]"
+      ],
+      "id": "6ab62fa2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao[\"age\"]"
+      ],
+      "id": "96cc01af",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao[[\"age\"]]"
+      ],
+      "id": "d15a7e98",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Storing data substes "
+      ],
+      "id": "869407d2"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

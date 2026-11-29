@@ -1,0 +1,383 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Imports \n"
+      ],
+      "id": "2fab1090"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd"
+      ],
+      "id": "d4f45c4f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Dataset\n"
+      ],
+      "id": "7cff223e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yaounde = pd.read_csv(\"data/yaounde_data.csv\")"
+      ],
+      "id": "9cc714d2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao  = yaounde[[\"age\",\"sex\",\"weight_kg\",\"neighborhood\",\"occupation\",\"symptoms\",\"is_smoker\", \"is_pregnant\",\"igg_result\",\"igm_result\"]]\n",
+        "yao"
+      ],
+      "id": "d1ea1166",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Introduce query \n"
+      ],
+      "id": "ed4b47df"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao.query(\"sex == 'Male'\")"
+      ],
+      "id": "fd6edd6c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao.query(\"sex == 'Male'\").shape"
+      ],
+      "id": "12db6d48",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Get the number of rows that fulfil the criterion \n",
+        "\n",
+        "yao.query(\"sex == 'Male'\").shape[0]"
+      ],
+      "id": "5e147703",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# queried do not modify the dataframe itself\n",
+        "# You need create a new object/variable\n",
+        "yao_male = yao.query(\"sex == 'Male'\")\n",
+        "yao_male"
+      ],
+      "id": "d6be3a8e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Subset for pregenant respondents \n",
+        "\n",
+        "Pregnant individuals have the is_pregnant column set to \"Yes\". Subset just  these individuals and store the result in a new dataframe called yao_pregnant. \n"
+      ],
+      "id": "38753ed5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao_pregnant = yao.query(\"is_pregnant == 'Yes'\")\n",
+        "yao_pregnant"
+      ],
+      "id": "8f81cef8",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Relational Operators\n"
+      ],
+      "id": "8ff6f25e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao.query(\"sex== 'Male'\") # Equal to\n",
+        "yao.query(\"sex!= 'Male'\") # Not equal to\n",
+        "yao.query(\"age> 7\") # greater than\n",
+        "yao.query(\"age>= 7\") # greater than or equal to\n",
+        "yao.query(\"age< 7\") # less than\n",
+        "yao.query(\"age<= 7\") # less than or equal to\n",
+        "# isin\n",
+        "\n",
+        "yao.query(\"neighborhood.isin(['Briqueterie','Carriere']) \") "
+      ],
+      "id": "f8d44021",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Relational Operators\n",
+        "\n",
+        "From yao, keep only respondents who were children (under 18). Assign the result to a new Dataframe called yao_children. There should be 291 rows. "
+      ],
+      "id": "dfd6413d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao_children = yao.query(\"age < 18\")\n",
+        "yao_children"
+      ],
+      "id": "26b2b149",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "With isin(), keep only respondents who live in the \"Carriere\" and \"Ekoudou\" neighborhoods . Assign the result to a new Dataframe called yao_Carrieree_Ekoudou. There should be 426 rows.\n"
+      ],
+      "id": "b853ed55"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao_Carriere_Ekoudou = yao.query(\"neighborhood.isin(['Carriere','Ekoudou'])\")\n",
+        "yao_Carriere_Ekoudou"
+      ],
+      "id": "e85836de",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Avccessing external variables \n"
+      ],
+      "id": "175f6862"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "min_age  = 25\n",
+        "\n",
+        "yao.query(\"age > @min_age\")"
+      ],
+      "id": "8cdfb839",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: subset for young respondents \n",
+        "\n",
+        "From yao, keep respondents who are less than or equal to the variable max_age, defined below. Assign the result to a new DataFrame called yao_young. There should be 590 rows. "
+      ],
+      "id": "81d00236"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "max_age  = 30\n",
+        "\n",
+        "\n",
+        "yao_young  = yao.query(\"age<=@max_age\")\n",
+        "yao_young "
+      ],
+      "id": "6480bd0a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Combining conditions \n"
+      ],
+      "id": "dce9ce45"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# age less than 18 or age greater than 65\n",
+        "yao.query(\"age<18 | age > 65\")"
+      ],
+      "id": "a331b1ad",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# either pregnant or ex-smokers \n",
+        "\n",
+        "\n",
+        "yao.query(\"is_pregnant =='Yes' | is_smoker == 'Ex-smoker'\")"
+      ],
+      "id": "78fc1f01",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# either pregnant And ex-smokers \n",
+        "\n",
+        "\n",
+        "yao.query(\"is_pregnant =='Yes' & is_smoker == 'Ex-smoker'\")"
+      ],
+      "id": "f74b9738",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Get Unique values in columns \n",
+        "yao.is_smoker.value_counts()"
+      ],
+      "id": "6df51176",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Subset for IGG postive men\n",
+        "\n",
+        "Subset yao to only keep men who tested IgG positive. Assign the result to a new DataFrame called yao_igg_positive_men. There should be 148 rows after your query. Think carefully about whether to use & or "
+      ],
+      "id": "15c92d74"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao_igg_positive_men = yao.query(\"sex=='Male' & igg_result=='Positive'\")\n",
+        "yao_igg_positive_men"
+      ],
+      "id": "e1a3ec7b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Negating condition with the ~ operator"
+      ],
+      "id": "994e7a52"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# return individuals who not fulfill the condition \n",
+        "\n",
+        "yao.query(\"~(occupation=='Student')\")"
+      ],
+      "id": "2382e85e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# equivalent to: \n",
+        "yao.query(\"occupation!='Student'\")"
+      ],
+      "id": "e7c932b3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao.query(\"~(age<18 | weight_kg < 0)\")"
+      ],
+      "id": "feae337c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Drop Smokers and drop those above 50\n",
+        "\n",
+        "We want to avoid giving a drug to older individuals and smokers. From yao, drop respondents that are either above 50 or who are smokers. Use ~ to negate the conditions. Assign the result to a new DataFrame called yao_dropped. Your output should have 810 rows.\n"
+      ],
+      "id": "8ef9c6a7"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "yao_dropped = ya.query(\"~(age<50 | is_smoker=='Smoker')\")"
+      ],
+      "id": "96de6ac2",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

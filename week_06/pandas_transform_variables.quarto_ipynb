@@ -1,0 +1,191 @@
+{
+  "cells": [
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "pd.options.mode.copy_on_write = True \n"
+      ],
+      "id": "93f4a272",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Dataset"
+      ],
+      "id": "7430457b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "counties = pd.read_csv(\"data/us_counties_data.csv\")\n",
+        "counties"
+      ],
+      "id": "f6de515b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "area_df = counties[[\"county\",\"area_sq_miles\",\"pop_20\"]]\n",
+        "area_df"
+      ],
+      "id": "d13205c0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Creating New Variables \n"
+      ],
+      "id": "7321d68b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# New var with area in sq km\n",
+        "area_df[\"area_sq_km\"] = area_df[\"area_sq_miles\"] * 2.59\n",
+        "area_df\n",
+        "\n",
+        "# New var with area in heactares \n",
+        "\n",
+        "area_df[\"area_hectares\"]  = area_df[\"area_sq_km\"] * 100\n",
+        "area_df"
+      ],
+      "id": "a2a713ec",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: area in acres \n",
+        "\n",
+        "Using the `area_df` dataset, create a new column  called `area_acres` by multiplyinh the `area_sq_miles` variable by 640. Store the result back into `area_df` and display the DataFrame. \n"
+      ],
+      "id": "35b3fd14"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# New var with area in Acres \n",
+        "\n",
+        "area_df[\"area_acres\"]  = area_df[\"area_sq_miles\"] * 640\n",
+        "area_df"
+      ],
+      "id": "340938cb",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Modifying Existing Variables \n"
+      ],
+      "id": "7b400b56"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "area_df[\"area_sq_km\"] = area_df[\"area_sq_km\"].round(1)\n",
+        "area_df"
+      ],
+      "id": "6af4d140",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Rounding `area_acres`\n",
+        "\n",
+        "Using the `area_df` dataset, round the `area_acres` variable to one decimal place. Update the DataFrame and display it.\n"
+      ],
+      "id": "f2cd988b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "area_df[\"area_acres\"] = area_df[\"area_acres\"].round(1)\n",
+        "area_df"
+      ],
+      "id": "d3bacac8",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Calculating with Multiple Variables \n"
+      ],
+      "id": "f2b7054a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "area_df[\"pop_per_sq_km\"] = (area_df[\"pop_20\"]/area_df[\"area_sq_km\"]).round(1)\n",
+        "area_df = area_df.sort_values(by=\"pop_per_sq_km\", ascending=False)\n",
+        "area_df"
+      ],
+      "id": "cbea0a6f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Practice Q: Foreign Born Percentage \n",
+        "\n",
+        "Use the `counties` dataset to calculate the percentage of foreign-born residents in each county.(Remember to multiply your proportion by 100). The variable `foreign_born_num` shows the number of foreign-born residents and `pop_20` shows the total population. "
+      ],
+      "id": "fa7940da"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "```{python}"
+      ],
+      "id": "6f489482",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "```"
+      ],
+      "id": "bf920a2b"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "c:\\Users\\achilongo\\Documents\\python_tutorial\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
