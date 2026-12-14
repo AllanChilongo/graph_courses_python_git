@@ -1,0 +1,10 @@
+---
+title: "Gapmider 2007"
+format: dashboard
+---
+
+```{python}
+import plotly.express as px
+p = px.line([1,2,3])
+p
+```
