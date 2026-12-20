@@ -1,6 +1,7 @@
 ---
 title: "Gapminder 2007"
 format: dashboard
+theme: superhero
 ---
 
 ```{python}
@@ -55,3 +56,28 @@ p
 ### Tab 2
 
 Hello World 
+
+# Value Boxes 
+
+```{python}
+tips = px.data.tips()
+num_cols = tips.shape[1]
+num_rows = tips.shape[0]
+```
+
+##  {height="20%"}
+
+::: {.valuebox title="Number of Columns" color="primary" icon="heart" }
+`{python} num_cols`
+1
+:::
+::: {.valuebox title="Number of Rows" color="secondary" icon="arrow-down" }
+`{python} num_rows`
+1
+:::
+::: {.valuebox title="Medium Number" color="#5ba3b6" icon="bar-chart"}
+1
+:::
+
+## 
+
